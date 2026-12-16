@@ -60,6 +60,7 @@ The MVP runs without credentials. Future integrations require:
 - Recycling partner API credentials
 
 Shop listings and provider profiles are labelled demo/sample data. The decision engine is a transparent rules-based aid, not a validated AI model.
+Repair Shop Finder uses live OpenStreetMap/Nominatim/Overpass data when `GOOGLE_MAPS_API_KEY` is not set. Live results are unverified and may be incomplete.
 
 ## Submission documents
 

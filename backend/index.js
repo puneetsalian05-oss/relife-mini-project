@@ -101,10 +101,56 @@ app.post('/api/assistant', (req,res)=>{
   res.json({ mode:process.env.AI_API_KEY?'ai-ready':'demo', message:'Structured demo response. No AI API key is connected.', suggestions, professionalHelp:q.includes('liquid')||q.includes('smoke')||q.includes('swelling')||q.includes('heat')||q.includes('crack') });
 });
 
-app.post('/api/shops/search', (req,res)=>{
+app.post('/api/shops/search', async (req,res)=>{
   const city=String(req.body.city||'').trim();
   const category=String(req.body.category||'All devices').trim();
   if(!city) return res.status(400).json({error:'City is required'});
+  if(!process.env.GOOGLE_MAPS_API_KEY){
+    try{
+      const geocodeUrl=new URL('https://nominatim.openstreetmap.org/search');
+      geocodeUrl.searchParams.set('q',city);
+      geocodeUrl.searchParams.set('format','json');
+      geocodeUrl.searchParams.set('limit','1');
+      const geoResponse=await fetch(geocodeUrl,{headers:{'User-Agent':'ReLife-Mini-Project/1.0'},signal:AbortSignal.timeout(5000)});
+      const geo=await geoResponse.json();
+      if(!geo.length) return res.status(404).json({error:'City not found'});
+      const lat=Number(geo[0].lat),lon=Number(geo[0].lon);
+      const overpassUrl='https://overpass-api.de/api/interpreter';
+      const query=`[out:json][timeout:20];(
+        node["shop"="electronics"](around:8000,${lat},${lon});
+        node["craft"="electronics_repair"](around:8000,${lat},${lon});
+        node["shop"="mobile_phone"](around:8000,${lat},${lon});
+      );out center 20;`;
+      const overpassResponse=await fetch(overpassUrl,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','User-Agent':'ReLife-Mini-Project/1.0'},body:new URLSearchParams({data:query}),signal:AbortSignal.timeout(8000)});
+      if(!overpassResponse.ok) throw new Error('Map search temporarily unavailable');
+      const data=await overpassResponse.json();
+      const providers=(data.elements||[]).slice(0,12).map((element,index)=>({
+        name:element.tags?.name||`OpenStreetMap electronics result ${index+1}`,
+        category:'Live unverified listing',
+        verified:false,
+        services:category==='All devices'?'Electronics or device repair':`${category} repair`,
+        address:[element.tags?.['addr:housenumber'],element.tags?.['addr:street'],element.tags?.['addr:city']].filter(Boolean).join(', ')||city,
+        lat:element.lat,lon:element.lon
+      }));
+      return res.json({
+        mode:'openstreetmap',
+        city,category,center:{lat,lon},
+        providers,
+        note:'Live OpenStreetMap results are not guaranteed, rated or verified. Call or inspect before use.'
+      });
+    }catch(error){
+      return res.json({
+        mode:'fallback',
+        city,category,
+        providers:[
+          {name:'GreenCircuit Mobile Care',category:'Sample fallback listing',verified:false,services:'Phones and tablets',address:city},
+          {name:'Northpoint Device Works',category:'Sample fallback listing',verified:false,services:'Laptops and desktops',address:city},
+          {name:'The Repair Desk',category:'Sample fallback listing',verified:false,services:'Phones and accessories',address:city}
+        ],
+        note:'Live map services were unreachable. These are clearly labelled fallback sample listings, not verified businesses.'
+      });
+    }
+  }
   res.json({ mode:process.env.GOOGLE_MAPS_API_KEY?'maps-ready':'demo', city, category, providers:[
     {name:'GreenCircuit Mobile Care',category:'Sample listing',verified:false,services:'Phones and tablets'},
     {name:'Northpoint Device Works',category:'Sample listing',verified:false,services:'Laptops and desktops'},
