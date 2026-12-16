@@ -60,3 +60,14 @@ The MVP runs without credentials. Future integrations require:
 - Recycling partner API credentials
 
 Shop listings and provider profiles are labelled demo/sample data. The decision engine is a transparent rules-based aid, not a validated AI model.
+
+## Submission documents
+
+- [Project report](PROJECT_REPORT.md)
+- [Viva and demo script](DEMO_SCRIPT.md)
+- [Presentation outline](PRESENTATION_OUTLINE.md)
+- [Viva questions and answers](VIVA_QUESTIONS.md)
+
+## Demo account
+
+Create a local account through the Account page. No demo account credentials are stored in the repository.
