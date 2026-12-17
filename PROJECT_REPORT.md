@@ -34,7 +34,7 @@ Included in the MVP:
 - Health questionnaire
 - Demo troubleshooting assistant
 - Indicative price estimator
-- Sample repair shop search
+- OpenStreetMap-based nearby business search (unverified results)
 - E-waste booking request
 - Demo rewards
 - Personal savings
@@ -123,7 +123,7 @@ The assistant uses structured demo responses until `AI_API_KEY` is configured.
 
 ### Repair directories
 
-Repair shop and network listings are clearly labelled demonstration data. They are not claimed to be verified, and they do not represent live Maps or Places results.
+Provider and network listings outside Repair Shop Finder are demonstration data. Repair Shop Finder uses OpenStreetMap data when available; results are unverified and may be incomplete or temporarily unavailable. It does not use Google Maps or Places.
 
 ### E-waste booking
 

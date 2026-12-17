@@ -1,0 +1,17 @@
+{
+  "name": "ReLife — Repair or Replace?",
+  "short_name": "ReLife",
+  "description": "Smarter electronics repair and recycling decisions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f7ef",
+  "theme_color": "#173e2d",
+  "icons": [
+    {
+      "src": "/relife-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

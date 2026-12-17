@@ -1,0 +1,6 @@
+.map-link-card{grid-column:1/-1;min-height:180px;padding:26px;border:1px solid #dfe6d8;border-radius:16px;background:linear-gradient(120deg,#eaf1df,#f9faf5);display:flex;justify-content:space-between;align-items:center;gap:18px}
+.map-link-card h2{margin:8px 0;font-size:28px;letter-spacing:-1px}
+.map-link-card p{margin:0;color:#6f7d75;font-size:13px}
+.map-link-actions{display:flex;flex-wrap:wrap;gap:8px}
+.map-link-actions a{text-decoration:none}
+@media(max-width:700px){.map-link-card{align-items:flex-start;flex-direction:column}.map-link-actions{width:100%}.map-link-actions .btn{font-size:12px;padding:11px 14px}}

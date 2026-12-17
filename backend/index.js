@@ -14,6 +14,7 @@ const PORT = process.env.PORT || 4000;
 const JWT_SECRET = process.env.JWT_SECRET || 'development-only-change-me';
 const db = new Database(path.join(__dirname, 'relife.db'));
 db.pragma('journal_mode = WAL');
+const shopSearchCache=new Map();
 const uploadDir=path.join(__dirname,'uploads');
 fs.mkdirSync(uploadDir,{recursive:true});
 const upload=multer({
@@ -105,57 +106,79 @@ app.post('/api/shops/search', async (req,res)=>{
   const city=String(req.body.city||'').trim();
   const category=String(req.body.category||'All devices').trim();
   if(!city) return res.status(400).json({error:'City is required'});
-  if(!process.env.GOOGLE_MAPS_API_KEY){
+  const cacheKey=`${city.toLowerCase()}|${category.toLowerCase()}`;
+  const cached=shopSearchCache.get(cacheKey);
+  if(cached&&cached.expiresAt>Date.now()) return res.json(cached.data);
+  {
+    let center;
     try{
       const geocodeUrl=new URL('https://nominatim.openstreetmap.org/search');
       geocodeUrl.searchParams.set('q',city);
-      geocodeUrl.searchParams.set('format','json');
+      geocodeUrl.searchParams.set('format','jsonv2');
       geocodeUrl.searchParams.set('limit','1');
       const geoResponse=await fetch(geocodeUrl,{headers:{'User-Agent':'ReLife-Mini-Project/1.0'},signal:AbortSignal.timeout(5000)});
+      if(!geoResponse.ok) throw new Error(`OpenStreetMap geocoding returned ${geoResponse.status}`);
       const geo=await geoResponse.json();
       if(!geo.length) return res.status(404).json({error:'City not found'});
       const lat=Number(geo[0].lat),lon=Number(geo[0].lon);
-      const overpassUrl='https://overpass-api.de/api/interpreter';
-      const query=`[out:json][timeout:20];(
-        node["shop"="electronics"](around:8000,${lat},${lon});
-        node["craft"="electronics_repair"](around:8000,${lat},${lon});
-        node["shop"="mobile_phone"](around:8000,${lat},${lon});
-      );out center 20;`;
-      const overpassResponse=await fetch(overpassUrl,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','User-Agent':'ReLife-Mini-Project/1.0'},body:new URLSearchParams({data:query}),signal:AbortSignal.timeout(8000)});
-      if(!overpassResponse.ok) throw new Error('Map search temporarily unavailable');
-      const data=await overpassResponse.json();
-      const providers=(data.elements||[]).slice(0,12).map((element,index)=>({
-        name:element.tags?.name||`OpenStreetMap electronics result ${index+1}`,
-        category:'Live unverified listing',
-        verified:false,
-        services:category==='All devices'?'Electronics or device repair':`${category} repair`,
-        address:[element.tags?.['addr:housenumber'],element.tags?.['addr:street'],element.tags?.['addr:city']].filter(Boolean).join(', ')||city,
-        lat:element.lat,lon:element.lon
-      }));
-      return res.json({
-        mode:'openstreetmap',
-        city,category,center:{lat,lon},
-        providers,
-        note:'Live OpenStreetMap results are not guaranteed, rated or verified. Call or inspect before use.'
-      });
+      center={lat,lon};
     }catch(error){
-      return res.json({
-        mode:'fallback',
-        city,category,
-        providers:[
-          {name:'GreenCircuit Mobile Care',category:'Sample fallback listing',verified:false,services:'Phones and tablets',address:city},
-          {name:'Northpoint Device Works',category:'Sample fallback listing',verified:false,services:'Laptops and desktops',address:city},
-          {name:'The Repair Desk',category:'Sample fallback listing',verified:false,services:'Phones and accessories',address:city}
-        ],
-        note:'Live map services were unreachable. These are clearly labelled fallback sample listings, not verified businesses.'
-      });
+      return res.status(503).json({error:`Could not locate that place on OpenStreetMap. ${error.message}`});
     }
+
+    const query=`[out:json][timeout:10][maxsize:10000000];(
+      nwr["shop"="electronics"](around:5000,${center.lat},${center.lon});
+      nwr["shop"="mobile_phone"](around:5000,${center.lat},${center.lon});
+      nwr["shop"="computer"](around:5000,${center.lat},${center.lon});
+      nwr["craft"="electronics_repair"](around:5000,${center.lat},${center.lon});
+    );out center tags;`;
+    let providers=[];
+    let listingNote='OpenStreetMap found this location, but repair-shop data is temporarily unavailable.';
+    const overpassEndpoints=[
+      'https://overpass-api.de/api/interpreter',
+      'https://overpass.kumi.systems/api/interpreter'
+    ];
+    for(const endpoint of overpassEndpoints){
+      try{
+        const overpassResponse=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','User-Agent':'ReLife-Mini-Project/1.0'},body:new URLSearchParams({data:query}),signal:AbortSignal.timeout(5000)});
+        if(!overpassResponse.ok) continue;
+        const payload=await overpassResponse.text();
+        if(!payload.trimStart().startsWith('{')) continue;
+        const data=JSON.parse(payload);
+        providers=(data.elements||[]).slice(0,15).map(element=>{
+          const tags=element.tags||{};
+          const point=element.center||element;
+          return {
+            name:tags.name||'Unnamed OpenStreetMap listing',
+            category:'Live OpenStreetMap listing',
+            verified:false,
+            services:tags.craft==='electronics_repair'?'Electronics repair':tags.shop==='mobile_phone'?'Mobile phone shop':tags.shop==='computer'?'Computer shop':'Electronics shop',
+            address:[tags['addr:housenumber'],tags['addr:street'],tags['addr:city']].filter(Boolean).join(', ')||city,
+            lat:point.lat,lon:point.lon
+          };
+        });
+        listingNote=providers.length
+          ? 'Live OpenStreetMap listings are unverified, may include retailers rather than repair providers, and may be incomplete. Confirm repair services directly.'
+          : 'OpenStreetMap returned no matching repair listings here. Search the area directly for more results.';
+        break;
+      }catch(error){
+        listingNote='OpenStreetMap found the location, but nearby business data is temporarily unavailable. Use the map links to explore the area.';
+      }
+    }
+      const result={
+        mode:providers.length?'openstreetmap':'map-only',
+        city,category,center,
+        providers,
+        note:listingNote,
+        mapUrl:`https://www.openstreetmap.org/?mlat=${center.lat}&mlon=${center.lon}#map=14/${center.lat}/${center.lon}`,
+        searchUrl:`https://www.openstreetmap.org/search?query=${encodeURIComponent(`${category==='All devices'?'electronics repair':category+' repair'} ${city}`)}`
+      };
+      if(providers.length){
+        if(shopSearchCache.size>=50) shopSearchCache.delete(shopSearchCache.keys().next().value);
+        shopSearchCache.set(cacheKey,{data:result,expiresAt:Date.now()+5*60*1000});
+      }
+      return res.json(result);
   }
-  res.json({ mode:process.env.GOOGLE_MAPS_API_KEY?'maps-ready':'demo', city, category, providers:[
-    {name:'GreenCircuit Mobile Care',category:'Sample listing',verified:false,services:'Phones and tablets'},
-    {name:'Northpoint Device Works',category:'Sample listing',verified:false,services:'Laptops and desktops'},
-    {name:'The Repair Desk',category:'Sample listing',verified:false,services:'Phones and accessories'}
-  ], note:'No live Maps or Places data is connected. Listings are illustrative and are not verified.' });
 });
 
 app.post('/api/upload', auth, upload.array('files',4), (req,res)=>{

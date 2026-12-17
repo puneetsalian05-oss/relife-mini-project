@@ -43,7 +43,7 @@ Copy `backend/.env.example` to `backend/.env` and set `JWT_SECRET` for productio
 - Record delete and reminder completion controls
 - CSV account summary export
 - PWA manifest and offline-capable service worker shell
-- Structured demo AI assistant and demo Maps/Places shop search endpoints
+- Structured demo AI assistant and live OpenStreetMap location search
 - Device photo/document uploads with MIME and size validation
 - Integration status endpoint and environment-variable scaffolding
 - CSV export, profile updates, account notifications and record deletion
@@ -59,8 +59,7 @@ The MVP runs without credentials. Future integrations require:
 - Payment gateway credentials
 - Recycling partner API credentials
 
-Shop listings and provider profiles are labelled demo/sample data. The decision engine is a transparent rules-based aid, not a validated AI model.
-Repair Shop Finder uses live OpenStreetMap/Nominatim/Overpass data when `GOOGLE_MAPS_API_KEY` is not set. Live results are unverified and may be incomplete.
+Provider profiles outside Repair Shop Finder are demo/sample data. The finder uses Nominatim geocoding and OpenStreetMap/Overpass business data. Its map and search links open on OpenStreetMap; public nearby-business data may be unavailable or incomplete, in which case no sample businesses are shown. Results are unverified and may include electronics retailers rather than repair providers. The decision engine is a transparent rules-based aid, not a validated AI model.
 
 ## Submission documents
 
