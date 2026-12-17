@@ -53,13 +53,13 @@ Copy `backend/.env.example` to `backend/.env` and set `JWT_SECRET` for productio
 
 The MVP runs without credentials. Future integrations require:
 
-- `GOOGLE_MAPS_API_KEY` for Maps and Places
+- `GOOGLE_MAPS_API_KEY` for an embedded Google Map (enable Maps Embed API and restrict the key to your app origin)
 - `AI_API_KEY` for live troubleshooting
 - Email provider credentials
 - Payment gateway credentials
 - Recycling partner API credentials
 
-Provider profiles outside Repair Shop Finder are demo/sample data. The finder uses Nominatim geocoding and OpenStreetMap/Overpass business data. Its map and search links open on OpenStreetMap; public nearby-business data may be unavailable or incomplete, in which case no sample businesses are shown. Results are unverified and may include electronics retailers rather than repair providers. The decision engine is a transparent rules-based aid, not a validated AI model.
+Provider profiles outside Repair Shop Finder are demo/sample data. The finder uses Nominatim geocoding and OpenStreetMap/Overpass business data. Open Google Maps and OpenStreetMap links work without a Maps key; the embedded Google Map requires `GOOGLE_MAPS_API_KEY` and the Maps Embed API. Public nearby-business data may be unavailable or incomplete, in which case no sample businesses are shown. Results are unverified and may include electronics retailers rather than repair providers. The decision engine is a transparent rules-based aid, not a validated AI model.
 
 ## Submission documents
 

@@ -100,8 +100,11 @@ async function filterShops(){
     const response=await fetch('/api/shops/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({city,category})});
     const data=await response.json();
     if(data.error)throw new Error(data.error);
+    const mapPreview=data.embedUrl
+      ?`<iframe class="google-map" title="Google Map centered on ${escapeHtml(data.city)}" src="${escapeHtml(data.embedUrl)}" loading="lazy" allowfullscreen></iframe>`
+      :'<div class="map-preview-unavailable"><strong>Embedded map needs a Google Maps API key</strong><p>Add GOOGLE_MAPS_API_KEY in backend/.env and enable Maps Embed API. You can still open this location in Google Maps or OpenStreetMap.</p></div>';
     const mapCenter=data.center
-      ?`<div class="map-link-card" style="grid-column:1/-1"><div><span class="kicker">OpenStreetMap location</span><h2>${escapeHtml(data.city)}</h2><p>Located at ${Number(data.center.lat).toFixed(4)}, ${Number(data.center.lon).toFixed(4)}</p></div><div class="map-link-actions"><a class="btn lime" href="${escapeHtml(data.mapUrl)}" target="_blank" rel="noopener">Open interactive map ↗</a>${data.searchUrl?`<a class="btn outline" href="${escapeHtml(data.searchUrl)}" target="_blank" rel="noopener">Search nearby repairs ↗</a>`:''}</div></div>`
+      ?`<div class="map-link-card" style="grid-column:1/-1"><div class="map-location-head"><div><span class="kicker">LOCATION FOUND</span><h2>${escapeHtml(data.city)}</h2><p>Located at ${Number(data.center.lat).toFixed(4)}, ${Number(data.center.lon).toFixed(4)}</p></div><div class="map-link-actions"><a class="btn lime" href="${escapeHtml(data.googleMapsUrl)}" target="_blank" rel="noopener">Open in Google Maps ↗</a><a class="btn outline" href="${escapeHtml(data.mapUrl)}" target="_blank" rel="noopener">OpenStreetMap ↗</a>${data.searchUrl?`<a class="btn outline" href="${escapeHtml(data.searchUrl)}" target="_blank" rel="noopener">Search nearby repairs ↗</a>`:''}</div></div>${mapPreview}</div>`
       :'';
     const providerCards=data.providers.map(p=>{
       const mapLink=p.lat&&p.lon

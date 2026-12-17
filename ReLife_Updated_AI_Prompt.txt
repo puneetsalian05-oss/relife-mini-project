@@ -1,0 +1,379 @@
+# PROJECT: RELIFE — COMPLETE FULL-STACK WEB APPLICATION
+
+Act as a senior full-stack developer, UI/UX designer, software architect and product engineer. Your task is to BUILD a complete, runnable full-stack application called **ReLife — Repair or Replace?**
+
+Do not just give me a plan, tutorial, recommendations or code snippets. I want you to create the actual project files, implement the application, connect the frontend and backend, run it, test it and fix errors.
+
+I want you to work autonomously and efficiently. Prioritise a functional MVP that can be completed quickly.
+
+# 1. PRODUCT IDENTITY
+
+**Name:** ReLife — Repair or Replace?
+
+**Tagline:** Your Electronics. Smarter Decisions. Longer Life.
+
+**Brand statement:** Don't Replace. Rethink.
+
+**Mission:** ReLife aims to make electronics last longer, save people money and reduce electronic waste.
+
+ReLife is an electronics lifecycle management platform that helps people decide whether to repair, maintain, reuse, replace or responsibly recycle their electronic devices.
+
+It is NOT an online second-hand marketplace.
+
+Its main differentiator is its intelligent, transparent **Smart Repair vs Replace Decision Engine**.
+
+# 2. DESIGN — EXTREMELY IMPORTANT
+
+I want the visual quality of a premium startup website created using Lovable.
+
+Do not create a generic AI-generated dashboard.
+
+Use this design direction:
+
+- Forest green as the primary brand colour.
+- Neon lime green for highlights and important buttons.
+- Cream/off-white backgrounds for editorial sections.
+- Dark green and charcoal sections for premium contrast.
+- Modern typography similar to Manrope and DM Sans.
+- Large, confident headings.
+- Generous whitespace.
+- Rounded cards with subtle borders and shadows.
+- Smooth transitions and hover animations.
+- Professional icons.
+- Beautiful charts and data visualisations.
+- Responsive layouts for desktop, tablet and mobile.
+
+The website should feel like a professionally funded technology startup, not a basic college project.
+
+Use real visual assets where appropriate. Avoid excessive gradients, random emojis, cluttered cards and generic templates.
+
+Maintain a consistent design system throughout the application.
+
+# 3. THE 14 CORE FEATURES
+
+Build the application around these 14 features:
+
+1. Smart Device Health Checker
+2. AI Troubleshooting Assistant
+3. Smart Repair vs Replace Decision Engine
+4. Repair Price Estimator
+5. Repair Shop Finder
+6. Verified Repair Network
+7. Warranty Tracker
+8. Digital Device Profile and Repair History
+9. E-Waste Pickup Booking
+10. ReLife Sustainability Rewards
+11. Maintenance Reminders
+12. Personal Savings Dashboard
+13. ReLife Business Dashboard
+14. Recycling Partner Dashboard
+
+Every feature must have a proper page or functional section, not just a heading on the homepage.
+
+# 4. CORE FUNCTIONALITY
+
+## A. Smart Device Health Checker
+Create a guided assessment where users select:
+- Device category
+- Brand and model
+- Device age
+- Current condition
+- Main issue
+- Previous repairs
+
+Show a health assessment based on the answers.
+
+Clearly explain that this is a questionnaire-based assessment, not direct hardware diagnostics.
+
+## B. AI Troubleshooting Assistant
+Create a chatbot interface where users can describe electronic device problems.
+
+Provide useful basic troubleshooting suggestions and explain when professional repair is needed.
+
+If no AI API key is available, implement a clearly labelled demo assistant with structured responses. Do not pretend a real AI API is connected.
+
+## C. Smart Repair vs Replace Decision Engine — MOST IMPORTANT
+This is the central feature of ReLife.
+
+Allow users to enter:
+- Device category
+- Brand and model
+- Purchase price
+- Device age
+- Current replacement price
+- Estimated repair cost
+- Trade-in or resale value
+- Fault severity
+- Warranty status
+- Previous repairs
+- Expected remaining useful life
+
+Calculate a transparent recommendation:
+- Repair
+- Consider repair
+- Replace
+- Recycle responsibly
+
+Display:
+- Repair cost versus replacement cost
+- Estimated cost per remaining year
+- Repair cost as a percentage of replacement price
+- Device age and condition considerations
+- Warranty considerations
+- Environmental considerations
+- A clear explanation of why the recommendation was made
+
+Make the calculations understandable and editable. Never claim that a simple formula is a validated AI model.
+
+## D. Repair Price Estimator
+Build a price estimation interface based on device type, brand and issue.
+
+Use clearly labelled indicative estimates and explain that actual prices depend on inspection, parts and repair providers.
+
+## E. Repair Shop Finder
+Create a location-based repair shop interface.
+
+Allow users to search by city and device category.
+
+If no real Maps or business API is connected, use clearly labelled sample data. Never fabricate verified businesses, ratings or reviews.
+
+## F. Verified Repair Network
+Create a provider directory with:
+- Provider profile
+- Services
+- Supported devices
+- Verification status
+- Contact information
+- Service history where available
+
+Do not mark sample providers as verified.
+
+## G. Warranty Tracker
+Allow users to add devices and record:
+- Purchase date
+- Warranty duration
+- Warranty expiry
+- Invoice details
+
+Display upcoming expiry reminders.
+
+## H. Digital Device Profile and Repair History
+Allow users to create a personal collection of electronic devices.
+
+Store:
+- Device details
+- Purchase information
+- Warranty
+- Repairs
+- Maintenance records
+- Current condition
+
+## I. E-Waste Pickup Booking
+Create a booking form for users to request responsible electronic waste collection.
+
+Include:
+- Device category
+- Quantity
+- Pickup address
+- Preferred date
+- Contact details
+- Booking status
+
+Clearly state that actual collection requires an integrated recycling partner.
+
+## J. ReLife Sustainability Rewards
+Create a rewards interface showing:
+- Points earned
+- Recycling activity
+- Repair activity
+- Available rewards
+- Reward history
+
+Use demo reward data until actual partners are connected.
+
+## K. Maintenance Reminders
+Allow users to create reminders for their devices, such as cleaning, battery checks and maintenance.
+
+## L. Personal Savings Dashboard
+Display:
+- Money saved through repairs
+- Replacement costs avoided
+- Repair history
+- Sustainability activity
+- Device lifecycle overview
+
+Use calculations based on actual saved user records, not invented statistics.
+
+## M. ReLife Business Dashboard
+Create a separate dashboard for repair businesses showing:
+- Enquiries
+- Service requests
+- Customer records
+- Repair activity
+- Business profile
+
+## N. Recycling Partner Dashboard
+Create a separate dashboard for recycling partners showing:
+- Pickup requests
+- Collection status
+- Device categories
+- Processing records
+- Partner activity
+
+# 5. FRONTEND REQUIREMENTS
+
+Build a polished, responsive website with:
+
+- Landing page
+- Navigation bar
+- Hero section
+- Features overview
+- How ReLife works
+- Repair vs Replace calculator preview
+- Sustainability section
+- Call-to-action sections
+- Footer
+
+Create separate application pages for the major features.
+
+Use a proper dashboard layout with sidebar navigation where appropriate.
+
+Add working buttons, forms, navigation, validation, loading states, empty states and success/error messages.
+
+Do not leave dead buttons or non-functional links.
+
+# 6. BACKEND REQUIREMENTS
+
+Build a real backend, not just a frontend mockup.
+
+Implement:
+- User registration and login
+- Secure password hashing
+- Session or token-based authentication
+- Device management
+- Repair decision records
+- Warranty records
+- Repair history
+- Maintenance reminders
+- E-waste booking records
+- Rewards records
+- Business and recycling partner sections
+- API validation
+- Error handling
+
+Use a database with persistent storage.
+
+Use the existing project setup if one exists. Otherwise choose a simple, reliable stack that you can implement and run quickly.
+
+Suggested stack:
+- Frontend: React + TypeScript
+- Styling: Tailwind CSS
+- Backend: Node.js + Express
+- Database: PostgreSQL or SQLite for a fast local MVP
+- Authentication: secure password hashing and protected sessions
+- Charts: Recharts or an equivalent library
+
+Do not introduce unnecessary infrastructure.
+
+# 7. DATABASE AND API
+
+Create appropriate database models and API endpoints.
+
+Keep frontend, backend and database logic organised.
+
+Do not store user passwords in plain text.
+
+Protect private user records so one user cannot access another user's information.
+
+Include seed data only where necessary and label it as demonstration data.
+
+# 8. IMPORTANT INTEGRATION RULES
+
+Do not invent API keys or pretend external services are connected.
+
+For integrations that require credentials, create the integration structure and document the environment variables needed.
+
+Potential future integrations:
+- Google Maps / Places
+- AI API
+- Email notifications
+- Payment gateway
+- Recycling partners
+
+The application must still run without these API keys.
+
+Use demo or fallback functionality where necessary and clearly identify it.
+
+# 9. DEVELOPMENT WORKFLOW
+
+Work in this order:
+
+PHASE 1 — Inspect the current workspace.
+Check existing files, framework, GitHub repository and project configuration. Do not overwrite useful existing work without checking it.
+
+PHASE 2 — Set up the application.
+Create the frontend, backend, database and project structure.
+
+PHASE 3 — Build the design system.
+Implement the premium ReLife visual identity and responsive layout.
+
+PHASE 4 — Build all 14 feature pages and sections.
+
+PHASE 5 — Implement the Smart Repair vs Replace Decision Engine and its calculations.
+
+PHASE 6 — Implement authentication, database persistence and backend APIs.
+
+PHASE 7 — Connect frontend and backend.
+
+PHASE 8 — Run the application and test every major user journey.
+
+PHASE 9 — Fix errors and polish the UI.
+
+# 10. FINAL DELIVERY REQUIREMENTS
+
+I want:
+- A complete project folder.
+- Separate, organised frontend and backend code.
+- Working database setup.
+- A README with installation instructions.
+- An .env.example file.
+- Clear commands to run the application.
+- A list of implemented features.
+- A list of features requiring external API keys or real-world partners.
+- A working local development URL.
+
+Do not stop after creating the homepage.
+
+Do not stop after generating a project structure.
+
+Do not simply explain what I should do next.
+
+Actually implement as much as possible, run the application and fix errors.
+
+**TIME PRIORITY:** Aim to finish a functional, polished MVP within approximately two hours. If time is limited, prioritise the core Decision Engine, authentication, device records, warranty tracking, repair history and e-waste booking. Keep the remaining features accessible with honest demo functionality rather than leaving broken pages.
+
+Start by inspecting the workspace and then begin implementation immediately.
+# 11. ADDITIONAL FEATURES ADDED AFTER THE ORIGINAL PROMPT
+
+The following features and deliverables were added after the initial project brief. Keep them clearly identified as additions; do not misrepresent demo integrations as live services.
+
+## A. OpenStreetMap location search
+Add city geocoding and nearby electronics-business lookup using OpenStreetMap Nominatim and Overpass when public data is available. Provide direct interactive-map and nearby-search links. Listings are unverified and public business data may be incomplete or temporarily unavailable. When unavailable, show the located map and an honest empty state; never invent businesses. Google Maps / Places is not configured.
+
+## B. Device photo and document uploads
+Allow users to upload device-related photos and documents, including supported image formats and PDF files, with file type and size validation.
+
+## C. Account profile and notifications
+Allow users to edit account profile information and view account-specific notifications, including applicable maintenance and warranty notices.
+
+## D. CSV account summary export
+Provide a user-triggered CSV export of account summary information and saved metrics.
+
+## E. Progressive Web App support
+Provide installable PWA metadata and a service worker that caches the static application shell. Do not claim that all application features work offline.
+
+## F. Shop-search caching
+Cache successful city/category nearby-business searches in server memory for five minutes to reduce repeated requests to public map services.
+
+## G. Project submission materials
+Prepare a project report, demo script, presentation outline, viva questions and a 10-slide presentation with website screenshots and the team list.

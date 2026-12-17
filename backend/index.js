@@ -165,12 +165,17 @@ app.post('/api/shops/search', async (req,res)=>{
         listingNote='OpenStreetMap found the location, but nearby business data is temporarily unavailable. Use the map links to explore the area.';
       }
     }
+      const googleMapsApiKey=process.env.GOOGLE_MAPS_API_KEY;
       const result={
         mode:providers.length?'openstreetmap':'map-only',
         city,category,center,
         providers,
         note:listingNote,
         mapUrl:`https://www.openstreetmap.org/?mlat=${center.lat}&mlon=${center.lon}#map=14/${center.lat}/${center.lon}`,
+        googleMapsUrl:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${center.lat},${center.lon}`)}`,
+        embedUrl:googleMapsApiKey
+          ? `https://www.google.com/maps/embed/v1/view?key=${encodeURIComponent(googleMapsApiKey)}&center=${center.lat},${center.lon}&zoom=14`
+          : null,
         searchUrl:`https://www.openstreetmap.org/search?query=${encodeURIComponent(`${category==='All devices'?'electronics repair':category+' repair'} ${city}`)}`
       };
       if(providers.length){
